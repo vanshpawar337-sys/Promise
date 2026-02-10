@@ -1,8 +1,9 @@
-=<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Realme 9i friendly viewport -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
   <title>Promise Day 💖</title>
 
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
@@ -15,6 +16,7 @@
       font-family: 'Poppins', sans-serif;
       background: linear-gradient(135deg, #ffd6e8, #fff);
       overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .page {
@@ -23,7 +25,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 40px 20px;
+      padding: 32px 18px;
     }
 
     .page.active {
@@ -32,38 +34,66 @@
     }
 
     h1 {
-      font-size: 3rem;
-      margin-bottom: 10px;
-      animation: fadeInDown 1s ease;
+      font-size: 2.4rem;
+      margin-bottom: 8px;
+      animation: fadeInDown 0.8s ease;
     }
 
     .subtitle {
-      font-size: 1.3rem;
-      margin-bottom: 30px;
-      animation: fadeIn 1.5s ease;
+      font-size: 1.1rem;
+      margin-bottom: 24px;
+      animation: fadeIn 1.2s ease;
     }
 
-    /* PAGE 1 GIFS */
+    /* PAGE 1 GIFS – MOBILE FIRST */
     .gif-row {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 30px;
+      grid-template-columns: 1fr 1.2fr 1fr;
+      gap: 18px;
       justify-items: center;
       align-items: center;
-      margin-bottom: 30px;
+      margin-bottom: 26px;
     }
 
     .gif-row img {
-      width: 180px;
-      height: 180px;
+      width: 120px;
+      height: 120px;
       object-fit: cover;
-      border-radius: 22px;
+      border-radius: 18px;
       animation: float 4s ease-in-out infinite;
     }
 
     .heart-gif {
-      width: 200px;
-      height: 200px;
+      width: 140px;
+      height: 140px;
+    }
+
+    /* TEXT BOX */
+    .promise-box {
+      width: 100%;
+      max-width: 520px;
+      background: rgba(255,255,255,0.92);
+      padding: 20px 18px;
+      border-radius: 22px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    }
+
+    .promise-box p {
+      font-size: 0.98rem;
+      line-height: 1.6;
+      margin: 10px 0;
+    }
+
+    /* BUTTON – THUMB FRIENDLY */
+    .btn {
+      margin-top: 26px;
+      padding: 14px 36px;
+      border: none;
+      border-radius: 36px;
+      font-size: 1.05rem;
+      cursor: pointer;
+      background: #ff4f9a;
+      color: #fff;
     }
 
     /* PAGE 2 RING */
@@ -71,57 +101,43 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      margin: 30px 0;
+      margin: 22px 0 26px;
     }
 
     .ring-gif {
-      max-width: 280px;
+      max-width: 220px;
+      width: 100%;
       height: auto;
       border-radius: 22px;
       opacity: 0;
-      animation: ringIn 1.5s ease forwards, pulse 2.5s ease-in-out infinite 1.5s;
-    }
-
-    .promise-box {
-      max-width: 600px;
-      background: rgba(255,255,255,0.9);
-      padding: 25px;
-      border-radius: 25px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+      animation: ringIn 1.4s ease forwards, pulse 2.6s ease-in-out infinite 1.4s;
     }
 
     .promise-line {
       opacity: 0;
-      animation: lineFade 1s ease forwards;
-    }
-
-    .btn {
-      margin-top: 30px;
-      padding: 15px 40px;
-      border: none;
-      border-radius: 40px;
-      font-size: 1.2rem;
-      cursor: pointer;
-      background: #ff4f9a;
-      color: #fff;
+      animation: lineFade 0.9s ease forwards;
+      font-size: 0.98rem;
     }
 
     audio { display: none; }
 
+    /* DESKTOP ENHANCEMENT (AUTO) */
+    @media (min-width: 768px) {
+      h1 { font-size: 3rem; }
+      .subtitle { font-size: 1.3rem; }
+      .gif-row img { width: 180px; height: 180px; }
+      .heart-gif { width: 200px; height: 200px; }
+      .ring-gif { max-width: 280px; }
+      .promise-box p { font-size: 1.05rem; }
+    }
+
     /* ANIMATIONS */
     @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
-    @keyframes fadeInDown { from {opacity:0; transform:translateY(-30px);} to {opacity:1; transform:none;} }
-    @keyframes float { 0%,100%{transform:none;} 50%{transform:translateY(-15px);} }
+    @keyframes fadeInDown { from {opacity:0; transform:translateY(-24px);} to {opacity:1; transform:none;} }
+    @keyframes float { 0%,100%{transform:none;} 50%{transform:translateY(-10px);} }
     @keyframes ringIn { from {opacity:0; transform:scale(0.85);} to {opacity:1; transform:scale(1);} }
     @keyframes pulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.05);} }
-    @keyframes lineFade { from {opacity:0; transform:translateY(10px);} to {opacity:1; transform:none;} }
-
-    @media (max-width:600px) {
-      h1 { font-size: 2.2rem; }
-      .gif-row img { width: 140px; height: 140px; }
-      .heart-gif { width: 160px; height: 160px; }
-      .ring-gif { max-width: 220px; }
-    }
+    @keyframes lineFade { from {opacity:0; transform:translateY(8px);} to {opacity:1; transform:none;} }
   </style>
 </head>
 <body>
@@ -156,8 +172,8 @@
   </div>
 
   <div class="promise-box">
-    <p class="promise-line" style="animation-delay:0.5s">This isn’t just a moment.</p>
-    <p class="promise-line" style="animation-delay:2s">This is me choosing you, every day, in every version of life.</p>
+    <p class="promise-line" style="animation-delay:0.6s">This isn’t just a moment.</p>
+    <p class="promise-line" style="animation-delay:2.2s">This is me choosing you, every day, in every version of life.</p>
   </div>
 </div>
 
